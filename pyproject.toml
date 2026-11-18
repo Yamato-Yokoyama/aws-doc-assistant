@@ -1,0 +1,20 @@
+[project]
+name = "docassist"
+version = "0.0.1"
+description = "AWS Doc Assistant: answers with sources from AWS documentation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docassist"]
