@@ -9,14 +9,30 @@ Output format (MVP):
     - First step
     - Sources: [1] url, [2] url ...
 
-TODO (Yamato):
-    - Choose LLM (Bedrock or another API), key in .env
-    - Prompt rule: use ONLY the given docs; if not enough, say "not found"
+Written by Claude (2026-11-21) at Yamato's request (wiring part); Yamato reads and explains it.
+LLM: Gemini first (GEMINI_API_KEY in .env). Bedrock later: only call_llm() changes.
 """
 
+import os
+import re
 from dataclasses import dataclass
 
+from dotenv import load_dotenv
+
 from docassist.retrieve.mcp import Doc
+
+load_dotenv()
+
+MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+
+RULES = """You answer questions about AWS using ONLY the numbered documents below.
+- Answer in this format:
+  Service: <which AWS service(s) fit>
+  Why: <1-3 sentences>
+  First step: <one concrete first action>
+- Cite documents inline like [1], [2]. Only cite documents you actually used.
+- If the documents are not enough to answer, reply exactly: NOT FOUND in the given documents.
+- Do not use outside knowledge."""
 
 
 @dataclass
@@ -27,22 +43,94 @@ class Answer:
 
 def build_prompt(question: str, docs: list[Doc]) -> str:
     """Put numbered docs ([1] title / url / text) + the question + rules into one prompt."""
-    raise NotImplementedError
+    blocks = []
+    for i, d in enumerate(docs, start=1):
+        blocks.append(f"[{i}] {d.title}\nURL: {d.url}\n{d.text}")
+    docs_part = "\n\n".join(blocks)
+    return f"{RULES}\n\n# Documents\n{docs_part}\n\n# Question\n{question}"
+
+
+def call_llm(prompt: str, model: str | None = None) -> str:
+    """Send the prompt to the LLM and return its text. (Swap this for Bedrock later.)
+
+    model (Claude 2026-11-24, multi-model): None -> MODEL (Gemini, .env GEMINI_MODEL).
+        "gemini-..."      -> Gemini API
+        "hf:<repo id>"    -> Hugging Face Inference API (needs HF_TOKEN in .env; 11-24: needs paid credits)
+        "groq:<model>"    -> Groq API, free tier (needs GROQ_API_KEY in .env), e.g. "groq:openai/gpt-oss-20b"
+    """
+    model = model or MODEL
+    if model.startswith("hf:"):
+        return _call_hf(prompt, model[3:])
+    if model.startswith("groq:"):
+        return _call_groq(prompt, model[5:])
+
+    from google import genai  # pip install google-genai
+
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    from google.genai import types
+
+    # temperature=0 + fixed seed: make rewrites as repeatable as possible (11-22: 0.35 / 0.45 between runs)
+    config = types.GenerateContentConfig(temperature=0, seed=0)
+    response = client.models.generate_content(model=model, contents=prompt, config=config)
+    return response.text or ""
+
+
+def _call_groq(prompt: str, model: str) -> str:
+    """Groq (OpenAI-compatible chat API). temperature 0 / seed 0 like Gemini."""
+    import httpx
+
+    r = httpx.post(
+        "https://api.groq.com/openai/v1/chat/completions",
+        headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
+        json={
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0,
+            "seed": 0,
+        },
+        timeout=60,
+    )
+    r.raise_for_status()
+    return r.json()["choices"][0]["message"]["content"] or ""
+
+
+def _call_hf(prompt: str, repo_id: str) -> str:
+    """Hugging Face Inference API (chat). temperature 0 / seed 0 like Gemini."""
+    from huggingface_hub import InferenceClient  # pip install huggingface_hub
+
+    client = InferenceClient(model=repo_id, token=os.environ["HF_TOKEN"])
+    out = client.chat_completion(
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0,
+        seed=0,
+        max_tokens=200,
+    )
+    return out.choices[0].message.content or ""
+
+
+def cited_urls(text: str, docs: list[Doc]) -> list[str]:
+    """Find [n] in the answer and turn them into urls (in order, no duplicates)."""
+    urls = []
+    for n in re.findall(r"\[(\d+)\]", text):
+        i = int(n) - 1
+        if 0 <= i < len(docs) and docs[i].url not in urls:
+            urls.append(docs[i].url)
+    return urls
 
 
 def answer(question: str, docs: list[Doc]) -> Answer:
     """Call the LLM and return the answer with sources."""
-    # pseudo:
-    #   prompt = build_prompt(question, docs)
-    #   text = call LLM(prompt)
-    #   sources = urls of docs cited in text ([1], [2] ...)
-    #   return Answer(text, sources)
-    raise NotImplementedError
+    text = call_llm(build_prompt(question, docs))
+    return Answer(text=text, sources=cited_urls(text, docs))
 
 
 if __name__ == "__main__":
-    # quick check (v0):
-    # from docassist.retrieve import mcp
-    # q = "How do I host a static website on AWS?"
-    # print(answer(q, mcp.search(q)))
-    pass
+    # quick check: python -m docassist.generate.answer
+    from docassist.retrieve import mcp
+
+    q = "How do I host a static website on AWS?"
+    a = answer(q, mcp.search(q))
+    print(a.text)
+    print("\nSources:")
+    for i, u in enumerate(a.sources, start=1):
+        print(f"[{i}] {u}")
