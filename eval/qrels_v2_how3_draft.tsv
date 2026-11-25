@@ -1,0 +1,75 @@
+id	url	grade	unsure	title
+6	https://docs.aws.amazon.com/AmazonS3/latest/userguide/HostingWebsiteOnS3Setup.html	2	0	Tutorial: Configuring a static website on Amazon S3 - Amazon Simple Storage Service
+6	https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/getting-started-s3.html	1	0	Use your domain for a static website in an Amazon S3 bucket - Amazon Route 53
+6	https://docs.aws.amazon.com/whitepapers/latest/build-static-websites-aws/use-amazon-s3-website-hosting-to-host-without-a-single-web-server.html	1	0	Hosting a static website using Amazon S3 - Amazon Simple Storage Service
+6	https://docs.aws.amazon.com/AmazonS3/latest/userguide/static-website-tutorials.html	1	0	Static website tutorials - Amazon Simple Storage Service
+6	https://docs.aws.amazon.com/AmazonS3/latest/userguide/website-hosting-custom-domain-walkthrough.html	2	0	Tutorial: Configuring a static website using a custom domain registered with Route 53 - Amazon Simple Storage Service
+7	https://docs.aws.amazon.com/quickstarts/latest/s3backup/step-2-upload-file.html	2	0	Step 2: Upload a File to Your Amazon S3 Bucket - AWS Quick Start Guide: Back Up Your Files to Amazon Simple Storage Service
+7	https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html	2	0	Getting started with Amazon S3 - Amazon Simple Storage Service
+7	https://docs.aws.amazon.com/lambda/latest/dg/file-processing-app.html	0	0	Create a serverless file-processing app - AWS Lambda
+7	https://docs.aws.amazon.com/mobile/sdkforunity/developerguide/s3.html	1	0	Amazon Simple Storage Service (S3) - AWS Mobile SDK for Unity
+7	https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-upload.html	1	0	Uploading objects to a directory bucket - Amazon Simple Storage Service
+8	https://docs.aws.amazon.com/lambda/latest/dg/web-functions-create.html	1	0	Creating a Lambda Web Function - AWS Lambda
+8	https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html	2	0	Create your first Lambda function - AWS Lambda
+8	https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-run-lambda-function-remotely-tutorial.html	1	0	Tutorial: Using Amazon Q Developer in chat applications to run an AWS Lambda function remotely - Amazon Q Developer in chat applications
+8	https://docs.aws.amazon.com/lambda/latest/dg/foundation-iac-getting-started.html	1	0	Using Event Functions in AWS SAM and Infrastructure Composer - AWS Lambda
+8	https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html	1	0	Testing Lambda Event Functions in the console - AWS Lambda
+9	https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html	1	0	Retrieving information from data sources using Amazon Bedrock Knowledge Bases - Amazon Bedrock
+9	https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html	2	0	Query a knowledge base and retrieve data - Amazon Bedrock
+9	https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html	1	0	Build a knowledge base by connecting to a structured data store - Amazon Bedrock
+9	https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-chatdoc.html	1	0	Query a document without creating a knowledge base - Amazon Bedrock
+10	https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api-ex-cli.html	2	0	Run example Amazon Bedrock API requests with the AWS Command Line Interface - Amazon Bedrock
+10	https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-console.html	1	0	Get started in the Amazon Bedrock console - Amazon Bedrock
+10	https://docs.aws.amazon.com/appstudio/latest/userguide/automations-actions-reference.html	0	0	Automation actions reference - AWS App Studio
+10	https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api-ex-python.html	2	0	Run example Amazon Bedrock API requests through the AWS SDK for Python (Boto3) - Amazon Bedrock
+15	https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-studio-magics.html	0	0	Enhance kernels with magic commands in EMR Studio - Amazon EMR
+15	https://docs.aws.amazon.com/cloud9/latest/user-guide/work-with-S3-objects.html	1	0	Working with Amazon S3 objects - AWS Cloud9
+15	https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-get-data.html	1	0	Accessing S3 data using credentials vended by S3 Access Grants - Amazon Simple Storage Service
+15	https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-generate-presigned-url-Examples.html	1	0	Generating presigned URLs to share objects directory bucket - Amazon Simple Storage Service
+15	https://docs.aws.amazon.com/cli/latest/userguide/cli_s3_code_examples.html	2	0	Amazon S3 examples using AWS CLI - AWS Command Line Interface
+15	https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html	2	0	Sharing objects with presigned URLs - Amazon Simple Storage Service
+16	https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/s3-multipart-upload.html	1	0	Using Amazon S3 multipart uploads with AWS SDK for PHP Version 3 - AWS SDK for PHP
+16	https://docs.aws.amazon.com/sdk-for-swift/latest/developer-guide/using-multipart-uploads.html	1	0	Multipart Amazon S3 uploads using AWS SDK for Swift - AWS SDK for Swift
+16	https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/sdk-utilities.html	1	0	Using the AWS SDK for Go Utilities - AWS SDK for Go (version 1)
+16	https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html	2	0	Uploading and copying objects using multipart upload in Amazon S3 - Amazon Simple Storage Service
+16	https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-upload-object.html	2	0	Uploading an object using multipart upload - Amazon Simple Storage Service
+16	https://docs.aws.amazon.com/cli/latest/userguide/cli_s3_code_examples.html	1	0	Amazon S3 examples using AWS CLI - AWS Command Line Interface
+17	https://docs.aws.amazon.com/transfer/latest/userguide/webapp-s3-tutorial.html	1	0	Tutorial: Setting up AWS Transfer Family web app with selective multi-bucket access - AWS Transfer Family
+17	https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/getting-started-browser.html	1	0	Get started in the browser - AWS SDK for JavaScript
+17	https://docs.aws.amazon.com/transfer/latest/userguide/web-app-tutorial.html	1	0	Tutorial: Setting up a basic Transfer Family web app - AWS Transfer Family
+17	https://docs.aws.amazon.com/AmazonS3/latest/API/API_CORSConfiguration.html	1	0	CORSConfiguration - Amazon S3
+17	https://docs.aws.amazon.com/AmazonS3/latest/userguide/enabling-cors-examples.html	2	0	Configuring cross-origin resource sharing (CORS) - Amazon Simple Storage Service
+17	https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-bucket-corsconfiguration.html	1	0	AWS::S3::Bucket CorsConfiguration - AWS CloudFormation
+21	https://docs.aws.amazon.com/code-library/latest/ug/python_3_lambda_code_examples.html	1	0	Lambda examples using SDK for Python (Boto3) - AWS SDK Code Examples
+21	https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html	2	0	Working with Lambda environment variables - AWS Lambda
+21	https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html	1	0	Define Lambda Event Function handler in Python - AWS Lambda
+21	https://docs.aws.amazon.com/codebuild/latest/userguide/sample-lambda-boto3-python.html	1	0	Update a Lambda function configuration with CodeBuild Lambda Python - AWS CodeBuild
+22	https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html	2	0	Configure Lambda Event Function timeout - AWS Lambda
+22	https://docs.aws.amazon.com/lexv2/latest/dg/context-mgmt-session-attribs.html	0	0	Setting session attributes for your Lex V2 bot - Amazon Lex
+22	https://docs.aws.amazon.com/vsts/latest/userguide/lambda-deploy.html	1	0	AWS Lambda Deploy Function task - AWS Toolkit for Microsoft Azure DevOps
+22	https://docs.aws.amazon.com/code-library/latest/ug/cli_2_lambda_code_examples.html	1	0	Lambda examples using AWS CLI - AWS SDK Code Examples
+22	https://docs.aws.amazon.com/cli/v1/userguide/cli_lambda_code_examples.html	1	0	Lambda examples using AWS CLI - AWS Command Line Interface
+23	https://docs.aws.amazon.com/powershell/v5/userguide/powershell_lambda_code_examples.html	1	0	Lambda examples using Tools for PowerShell V5 - AWS Tools for PowerShell (version 5)
+23	https://docs.aws.amazon.com/lambda/latest/dg/durable-best-practices.html	1	0	Best practices for Lambda durable functions - AWS Lambda
+23	https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html	2	0	Manage Lambda Event Function versions - AWS Lambda
+23	https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html	0	0	Document history - AWS Lambda
+23	https://docs.aws.amazon.com/boto3/latest/reference/services/lambda-core/client/list_runtime_versions.html	0	0	list_runtime_versions - Boto3 1.44.11 documentation
+23	https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions-versions.html	0	0	Understanding available versions of the AWS AppConfig Agent Lambda extension - AWS AppConfig
+27	https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html	1	0	Process multiple prompts with batch inference - Amazon Bedrock
+27	https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelInvocationJob.html	1	0	CreateModelInvocationJob - Amazon Bedrock
+27	https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-create.html	2	0	Create a batch inference job - Amazon Bedrock
+27	https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-prereq.html	1	0	Prerequisites for batch inference - Amazon Bedrock
+27	https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ModelInvocationJobS3OutputDataConfig.html	1	0	ModelInvocationJobS3OutputDataConfig - Amazon Bedrock
+28	https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html	1	0	Construct and store reusable prompts with Prompt management in Amazon Bedrock - Amazon Bedrock
+28	https://docs.aws.amazon.com/code-library/latest/ug/python_3_bedrock-agent_code_examples.html	1	0	Amazon Bedrock Agents examples using SDK for Python (Boto3) - AWS SDK Code Examples
+28	https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/creating-a-prompt.html	1	0	Create an Amazon Bedrock prompt - Amazon SageMaker Unified Studio
+28	https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html	2	0	Test a prompt using Prompt management - Amazon Bedrock
+29	https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html	2	0	Prompt caching for faster model inference - Amazon Bedrock
+29	https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp03.html	1	0	GENCOST03-BP03 Implement prompt caching to reduce token costs - Generative AI Lens
+29	https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-mid-conversation-system.html	1	0	Mid-conversation system messages - Amazon Bedrock
+29	https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html	0	0	Models and instructions - Amazon Bedrock AgentCore
+29	https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-bedrock-prompt-cachepointblock.html	1	0	AWS::Bedrock::Prompt CachePointBlock - AWS CloudFormation
+30	https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-version-compare.html	2	0	Compare versions of a prompt in Prompt management - Amazon Bedrock
+30	https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-bedrock-prompt.html	1	0	AWS::Bedrock::Prompt - AWS CloudFormation
+30	https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-agent_example_bedrock-agent_CreatePrompt_section.html	1	0	Use CreatePrompt with an AWS SDK - Amazon Bedrock
+30	https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf03-bp02.html	1	0	AGENTPERF03-BP02 Optimize context window utilization and prompt management - Agentic AI Lens

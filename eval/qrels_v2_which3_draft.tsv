@@ -1,0 +1,132 @@
+id	url	grade	unsure	title
+1	https://docs.aws.amazon.com/quickstarts/latest/s3backup/welcome.html	2	0	AWS Quick Start Guide: Back Up Your Files to Amazon Simple Storage Service - AWS Quick Start Guide: Back Up Your Files to Amazon Simple Storage Service
+1	https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html	2	0	AWS Storage category iconStorage - Overview of Amazon Web Services
+1	https://docs.aws.amazon.com/hands-on/latest/backup-files-to-amazon-s3/backup-files-to-amazon-s3.html	2	0	Store and Retrieve a File with Amazon S3 - Store and Retrieve a File with Amazon S3
+1	https://docs.aws.amazon.com/whitepapers/latest/oracle-database-aws-best-practices/backup-storage.html	1	0	Backup storage - Best Practices for Running Oracle Database on AWS
+1	https://docs.aws.amazon.com/amazonglacier/latest/dev/example_glacier_CreateVault_section.html	1	0	Use CreateVault with an AWS SDK or CLI - Amazon Glacier
+1	https://docs.aws.amazon.com/amazonglacier/latest/dev/example_glacier_Hello_section.html	1	0	Hello Amazon Glacier - Amazon Glacier
+2	https://docs.aws.amazon.com/codebuild/latest/APIReference/Welcome.html	1	0	Welcome - AWS CodeBuild
+2	https://docs.aws.amazon.com/whitepapers/latest/security-overview-aws-lambda/benefits-of-lambda.html	1	0	Security in AWS Lambda - AWS Lambda
+2	https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html	2	0	AWS Lambda Event Functions (formerly Lambda functions) - AWS Lambda
+2	https://docs.aws.amazon.com/lambda/latest/dg/concepts-event-driven-architectures.html	2	0	Creating event-driven architectures with Lambda - AWS Lambda
+2	https://docs.aws.amazon.com/vsts/latest/userguide/lambda-deploy.html	1	0	AWS Lambda Deploy Function task - AWS Toolkit for Microsoft Azure DevOps
+2	https://docs.aws.amazon.com/whitepapers/latest/serverless-multi-tier-architectures-api-gateway-lambda/aws-lambda.html	1	0	Serverless Applications Lens - AWS Well-Architected Framework - Serverless Applications Lens
+3	https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html	2	0	AWS Machine Learning category iconMachine Learning (ML) and Artificial Intelligence (AI) - Overview of Amazon Web Services
+3	https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html	2	0	Model execution strategies for AI workloads - AWS Prescriptive Guidance
+3	https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/amazon-bedrock.html	2	0	Amazon Bedrock - AWS Prescriptive Guidance
+3	https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html	2	0	Overview - Amazon Bedrock
+3	https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-bedrock.html	2	0	Amazon Bedrock in AWS GovCloud (US) - AWS GovCloud (US)
+4	https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/ask-q.html	0	0	Chatting with AWS assistant in AWS Console Home - AWS Management Console
+4	https://docs.aws.amazon.com/repostprivate/latest/userguide/get-answer.html	0	0	Get an answer to your question from re:Post Agent - AWS re:Post Private
+4	https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/features.html	1	0	Amazon Q Business features - Amazon Q Business
+4	https://docs.aws.amazon.com/quick/latest/userguide/quick-byo-bedrock-kb.html	1	0	Bring your own Amazon Bedrock managed knowledge base - AWS Quick
+4	https://docs.aws.amazon.com/prescriptive-guidance/latest/lms-integration-with-aws/faq.html	1	0	Concrete generative AI example with Amazon Bedrock - AWS Prescriptive Guidance
+4	https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html	2	0	Test your knowledge base with queries and responses - Amazon Bedrock
+5	https://docs.aws.amazon.com/solutions/latest/qnabot-on-aws/amazon-bedrock-guardrails-integration.html	2	0	Amazon Bedrock Guardrails Integration - QnABot on AWS
+5	https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html	1	0	Amazon Nova 2 Lite - AWS AI Service Cards
+5	https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/amazon-bedrock.html	1	0	Amazon Bedrock - AWS Prescriptive Guidance
+5	https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html	2	0	Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements - Amazon Bedrock
+5	https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html	2	0	Detect and filter harmful content by using Amazon Bedrock Guardrails - Amazon Bedrock
+5	https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html	2	0	Block harmful images with content filters - Amazon Bedrock
+11	https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html	2	0	Retaining multiple versions of objects with S3 Versioning - Amazon Simple Storage Service
+11	https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html	1	0	What is Amazon S3? - Amazon Simple Storage Service
+11	https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-revision.html	0	0	Amazon ECS service revisions - Amazon Elastic Container Service
+11	https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html	2	0	How S3 Versioning works - Amazon Simple Storage Service
+12	https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/getting-started-create-stage.html	0	0	Step 2: Create a Stage with Optional Participant Recording - Amazon IVS
+12	https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html	0	0	Working with CloudTrail event history - AWS CloudTrail
+12	https://docs.aws.amazon.com/ebs/latest/userguide/share-volume.html	0	0	Share a volume - Amazon EBS
+12	https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html	2	0	Sharing objects with presigned URLs - Amazon Simple Storage Service
+12	https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/java_s3_code_examples.html	1	0	Amazon S3 examples using SDK for Java 2.x - AWS SDK for Java 2.x
+12	https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html	2	0	Download and upload objects with presigned URLs - Amazon Simple Storage Service
+13	https://docs.aws.amazon.com/solutions/latest/prebid-server-deployment-on-aws/transfer-of-log-files.html	1	0	Transfer of log files - Guidance for Deploying a Prebid Server on AWS
+13	https://docs.aws.amazon.com/whitepapers/latest/build-static-websites-aws/access-logs.html	0	0	Hosting a static website using Amazon S3 - Amazon Simple Storage Service
+13	https://docs.aws.amazon.com/AmazonS3/latest/userguide/deleting-log-files-lifecycle.html	2	0	Managing log retention - Amazon Simple Storage Service
+13	https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html	2	0	Transitioning objects using Amazon S3 Lifecycle - Amazon Simple Storage Service
+13	https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html	2	0	Examples of S3 Lifecycle configurations - Amazon Simple Storage Service
+13	https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html	1	0	Understanding S3 Glacier storage classes for long-term data storage - Amazon Simple Storage Service
+14	https://docs.aws.amazon.com/wellarchitected/latest/financial-services-industry-lens/fsisec10.html	1	0	FSISEC10: How are you handling data loss prevention in the cloud environment? - Financial Services Industry Lens
+14	https://docs.aws.amazon.com/guidance/latest/agentic-vehicle-experience-on-aws/sec-auditability.html	0	0	Auditability - Guidance for Agentic Vehicle Experience on AWS
+14	https://docs.aws.amazon.com/managedservices/latest/accelerate-guide/acc-log-mgmt.html	0	0	Log management in AMS Accelerate - AMS Accelerate User Guide
+14	https://docs.aws.amazon.com/AmazonS3/latest/API/API_ObjectLockRetention.html	1	0	ObjectLockRetention - Amazon S3
+14	https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html	2	0	Locking objects with Object Lock - Amazon Simple Storage Service
+14	https://docs.aws.amazon.com/code-library/latest/ug/cli_2_s3_code_examples.html	1	0	Amazon S3 examples using AWS CLI - AWS SDK Code Examples
+18	https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-the-right-aws-service-for-your-microservice-endpoints/function-urls.html	2	0	AWS Lambda function URLs - AWS Prescriptive Guidance
+18	https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html	1	0	API Gateway HTTP APIs - Amazon API Gateway
+18	https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-overview-developer-experience.html	1	0	API Gateway use cases - Amazon API Gateway
+18	https://docs.aws.amazon.com/lambda/latest/dg/apig-http-invoke-decision.html	2	0	Select a method to invoke your Lambda Event Function using an HTTP request - AWS Lambda
+18	https://docs.aws.amazon.com/lambda/latest/dg/furls-http-invoke-decision.html	2	0	Select a method to invoke your Lambda Event Function using an HTTP request - AWS Lambda
+18	https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-tutorial.html	1	0	Tutorial: Using Lambda with API Gateway - AWS Lambda
+19	https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/msg-proc-fw-consume.html	1	0	Consume messages with the AWS Message Processing Framework for .NET - AWS SDK for .NET (V3)
+19	https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/msg-proc-fw-consume.html	1	0	Consume messages with the AWS Message Processing Framework for .NET - AWS SDK for .NET (V4)
+19	https://docs.aws.amazon.com/reference-architecture-diagrams/latest/autoscaling-async-job-queues/autoscaling-async-job-queues.html	1	0	Autoscaling Asynchronous Job Queues - Autoscaling Asynchronous Job Queues
+19	https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html	2	0	Creating and configuring an Amazon SQS event source mapping - AWS Lambda
+19	https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-eventsourcemapping.html	1	0	AWS::Lambda::EventSourceMapping - AWS CloudFormation
+19	https://docs.aws.amazon.com/lambda/latest/api/API_EventSourceMappingConfiguration.html	1	0	EventSourceMappingConfiguration - AWS Lambda
+20	https://docs.aws.amazon.com/whitepapers/latest/big-data-analytics-options/aws-lambda.html	1	0	What is AWS Lambda? - AWS Lambda
+20	https://docs.aws.amazon.com/whitepapers/latest/web-application-hosting-best-practices/database-configuration-backup-and-failover.html	0	0	What is AWS Elastic Beanstalk? - AWS Elastic Beanstalk
+20	https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-quotas.html	0	0	Quotas - Instance Scheduler on AWS
+20	https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html	2	0	Understanding Lambda Event Function scaling - AWS Lambda
+20	https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html	2	0	Configuring reserved concurrency for an Event Function - AWS Lambda
+20	https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html	2	0	Configuring provisioned concurrency for an Event Function - AWS Lambda
+24	https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html	2	0	Process multiple prompts with batch inference - Amazon Bedrock
+24	https://docs.aws.amazon.com/comprehend/latest/dg/api-async.html	1	0	Async analysis jobs using the API - Amazon Comprehend
+24	https://docs.aws.amazon.com/comprehend/latest/dg/guidelines-and-limits.html	0	0	Guidelines and quotas - Amazon Comprehend
+24	https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-example.html	2	0	Code example for batch inference - Amazon Bedrock
+24	https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-create.html	2	0	Create a batch inference job - Amazon Bedrock
+24	https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelInvocationJob.html	2	0	CreateModelInvocationJob - Amazon Bedrock
+25	https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html	1	0	GENOPS03-BP01 Implement prompt template management - Generative AI Lens
+25	https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html	2	0	Construct and store reusable prompts with Prompt management in Amazon Bedrock - Amazon Bedrock
+25	https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genrel04.html	1	0	Prompt management - Generative AI Lens
+25	https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-create.html	2	0	Create a prompt using Prompt management - Amazon Bedrock
+25	https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-prereq.html	1	0	Prerequisites for prompt management - Amazon Bedrock
+26	https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.html	2	0	Client-side tool use - Amazon Bedrock
+26	https://docs.aws.amazon.com/chatbot/latest/adminguide/chatbot-services.html	0	0	Supported services for Amazon Q Developer in chat applications - Amazon Q Developer in chat applications
+26	https://docs.aws.amazon.com/eventbridge/latest/APIReference/Welcome.html	0	0	Welcome - Amazon EventBridge
+26	https://docs.aws.amazon.com/nova/latest/userguide/tool-use.html	1	0	Tool use (function calling) with Amazon Nova - Amazon Nova
+26	https://docs.aws.amazon.com/nova/latest/userguide/tool-use-definition.html	1	0	Defining a tool - Amazon Nova
+26	https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html	2	0	Use a tool to complete an Amazon Bedrock model response - Amazon Bedrock
+31	https://docs.aws.amazon.com/quickstarts/latest/s3backup/welcome.html	2	0	AWS Quick Start Guide: Back Up Your Files to Amazon Simple Storage Service - AWS Quick Start Guide: Back Up Your Files to Amazon Simple Storage Service
+31	https://docs.aws.amazon.com/whitepapers/latest/web-application-hosting-best-practices/storage-and-backup-of-data-and-assets.html	0	0	What is AWS Elastic Beanstalk? - AWS Elastic Beanstalk
+31	https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html	2	0	AWS Storage category iconStorage - Overview of Amazon Web Services
+31	https://docs.aws.amazon.com/whitepapers/latest/oracle-database-aws-best-practices/backup-storage.html	1	0	Backup storage - Best Practices for Running Oracle Database on AWS
+31	https://docs.aws.amazon.com/amazonglacier/latest/dev/example_glacier_CreateVault_section.html	1	0	Use CreateVault with an AWS SDK or CLI - Amazon Glacier
+31	https://docs.aws.amazon.com/amazonglacier/latest/dev/example_glacier_Hello_section.html	1	0	Hello Amazon Glacier - Amazon Glacier
+32	https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-services.html	0	0	Services eligible for Savings Plans benefits - Savings Plans
+32	https://docs.aws.amazon.com/batch/latest/APIReference/Welcome.html	1	0	Welcome - AWS Batch
+32	https://docs.aws.amazon.com/whitepapers/latest/security-overview-aws-lambda/benefits-of-lambda.html	1	0	Security in AWS Lambda - AWS Lambda
+32	https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-mounting-lambda.html	1	0	Mounting S3 file systems on AWS Lambda functions - Amazon Simple Storage Service
+32	https://docs.aws.amazon.com/solutions/latest/constructs/aws_lambda_s3.html	1	0	aws-lambda-s3 - AWS Solutions Constructs
+32	https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem-s3files.html	1	0	Configuring Amazon S3 Files access - AWS Lambda
+33	https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html	2	0	AWS Machine Learning category iconMachine Learning (ML) and Artificial Intelligence (AI) - Overview of Amazon Web Services
+33	https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/amazon-bedrock.html	2	0	Amazon Bedrock - AWS Prescriptive Guidance
+33	https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html	2	0	Model execution strategies for AI workloads - AWS Prescriptive Guidance
+33	https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html	2	0	Overview - Amazon Bedrock
+33	https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-bedrock.html	2	0	Amazon Bedrock in AWS GovCloud (US) - AWS GovCloud (US)
+34	https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/ask-q.html	0	0	Chatting with AWS assistant in AWS Console Home - AWS Management Console
+34	https://docs.aws.amazon.com/repostprivate/latest/userguide/get-answer.html	0	0	Get an answer to your question from re:Post Agent - AWS re:Post Private
+34	https://docs.aws.amazon.com/hands-on/latest/build-serverless-web-app-lambda-amplify-bedrock-cognito-gen-ai/build-serverless-web-app-lambda-amplify-bedrock-cognito-gen-ai.html	1	0	Build a serverless web application using generative AI - Build a Serverless Web Application using Generative AI
+34	https://docs.aws.amazon.com/quick/latest/userguide/quick-byo-bedrock-kb.html	1	0	Bring your own Amazon Bedrock managed knowledge base - AWS Quick
+34	https://docs.aws.amazon.com/prescriptive-guidance/latest/lms-integration-with-aws/faq.html	1	0	Concrete generative AI example with Amazon Bedrock - AWS Prescriptive Guidance
+34	https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html	2	0	Test your knowledge base with queries and responses - Amazon Bedrock
+35	https://docs.aws.amazon.com/solutions/latest/qnabot-on-aws/amazon-bedrock-guardrails-integration.html	2	0	Amazon Bedrock Guardrails Integration - QnABot on AWS
+35	https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/amazon-bedrock.html	1	0	Amazon Bedrock - AWS Prescriptive Guidance
+35	https://docs.aws.amazon.com/waf/latest/developerguide/waf-bot-control-use-cases.html	0	0	Choosing and configuring Bot Control for your use case - AWS WAF, AWS Firewall Manager, AWS Shield Advanced, and AWS Shield network security director
+35	https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html	2	0	Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements - Amazon Bedrock
+35	https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html	2	0	Detect and filter harmful content by using Amazon Bedrock Guardrails - Amazon Bedrock
+35	https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-mmfilter.html	2	0	Block harmful images with content filters - Amazon Bedrock
+36	https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html	2	0	Retaining multiple versions of objects with S3 Versioning - Amazon Simple Storage Service
+36	https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html	1	0	What is Amazon S3? - Amazon Simple Storage Service
+36	https://docs.aws.amazon.com/quick/latest/userguide/building-automations.html	0	0	Building automations - AWS Quick
+36	https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshooting-versioning.html	2	0	Troubleshooting versioning - Amazon Simple Storage Service
+37	https://docs.aws.amazon.com/ivs/latest/RealTimeUserGuide/getting-started-create-stage.html	0	0	Step 2: Create a Stage with Optional Participant Recording - Amazon IVS
+37	https://docs.aws.amazon.com/cloud9/latest/user-guide/work-with-S3-objects.html	1	0	Working with Amazon S3 objects - AWS Cloud9
+37	https://docs.aws.amazon.com/wellarchitected/latest/streaming-media-lens/smsec01-bp01.html	1	0	SMSEC01-BP01 Use an identity provider to authenticate viewers and access policies to implement least privilege access to protected content - Streaming Media Lens
+37	https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html	2	0	Sharing objects with presigned URLs - Amazon Simple Storage Service
+37	https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/java_s3_code_examples.html	1	0	Amazon S3 examples using SDK for Java 2.x - AWS SDK for Java 2.x
+37	https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html	2	0	Download and upload objects with presigned URLs - Amazon Simple Storage Service
+38	https://docs.aws.amazon.com/whitepapers/latest/build-static-websites-aws/access-logs.html	0	0	Hosting a static website using Amazon S3 - Amazon Simple Storage Service
+38	https://docs.aws.amazon.com/solutions/latest/prebid-server-deployment-on-aws/transfer-of-log-files.html	1	0	Transfer of log files - Guidance for Deploying a Prebid Server on AWS
+38	https://docs.aws.amazon.com/AmazonS3/latest/userguide/deleting-log-files-lifecycle.html	2	0	Managing log retention - Amazon Simple Storage Service
+38	https://docs.aws.amazon.com/AmazonS3/latest/developerguide/s3_example_s3_PutBucketLifecycleConfiguration_section.html	2	0	Use PutBucketLifecycleConfiguration with an AWS SDK or CLI - Amazon Simple Storage Service
+38	https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-bucket-rule.html	1	0	AWS::S3::Bucket Rule - AWS CloudFormation
+38	https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-s3-bucket-lifecycleconfiguration.html	1	0	AWS::S3::Bucket LifecycleConfiguration - AWS CloudFormation
