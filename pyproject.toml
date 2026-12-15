@@ -8,6 +8,9 @@ dependencies = [
     "mcp",
     "python-dotenv",
     "google-genai",
+    "httpx",
+    "sentence-transformers",
+    "gradio",
 ]
 
 [project.optional-dependencies]

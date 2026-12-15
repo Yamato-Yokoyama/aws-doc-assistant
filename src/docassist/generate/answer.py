@@ -111,7 +111,7 @@ def _call_hf(prompt: str, repo_id: str) -> str:
 def cited_urls(text: str, docs: list[Doc]) -> list[str]:
     """Find [n] in the answer and turn them into urls (in order, no duplicates)."""
     urls = []
-    for n in re.findall(r"\[(\d+)\]", text):
+    for n in re.findall(r"\d+", " ".join(re.findall(r"\[([\d,\s]+)\]", text))):
         i = int(n) - 1
         if 0 <= i < len(docs) and docs[i].url not in urls:
             urls.append(docs[i].url)

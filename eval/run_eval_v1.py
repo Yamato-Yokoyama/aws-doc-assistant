@@ -79,7 +79,7 @@ def run(version, search_fn, qs):
 
 
 if __name__ == "__main__":
-    from docassist.retrieve import mcp, rewrite
+    from docassist.retrieve import mcp, rerank, rewrite
 
     fns = {
         "v0_mcp": mcp.search,
@@ -89,6 +89,9 @@ if __name__ == "__main__":
         "v1_multi_lite": partial(rewrite.multi_rewrite_search, model="gemini-3.5-flash-lite"),
         "v1_multi_hf": partial(rewrite.multi_rewrite_search, model=HF_MODEL),
         "v1_multi_groq": partial(rewrite.multi_rewrite_search, model="groq:openai/gpt-oss-20b"),
+        # v2 (Claude 2026-12-15): v1_multi -> BGE reranker (pretrained, no fine-tuning yet)
+        "v2_rerank": rerank.multi_rerank_search,
+        "v2_rerank_groq": partial(rerank.multi_rerank_search, model="groq:openai/gpt-oss-20b"),
     }
     versions = sys.argv[1:] or ["v0_mcp", "v0_rewrite", "v1_multi"]
     qs = load_questions("eval/questions_v1.jsonl")

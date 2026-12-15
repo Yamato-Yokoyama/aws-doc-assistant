@@ -75,6 +75,31 @@ def search(question: str, k: int = 5) -> list[Doc]:
     return asyncio.run(_search(question, k))
 
 
+async def _read(urls: list[str], max_length: int) -> list[str]:
+    """Open each page with the read_documentation tool (one server session)."""
+    parameters = StdioServerParameters(command=str(SERVER_PATH), args=[], env=os.environ.copy())
+    async with stdio_client(parameters) as (read_stream, write_stream):
+        async with ClientSession(read_stream, write_stream) as session:
+            await session.initialize()
+            texts = []
+            for url in urls:
+                result = await session.call_tool(
+                    "read_documentation", arguments={"url": url, "max_length": max_length}
+                )
+                texts.append(result.content[0].text if result.content else "")
+            return texts
+
+
+def read_pages(urls: list[str], max_length: int = 4000) -> list[str]:
+    """Full text (markdown, first max_length chars) of each page.
+
+    Added by Claude (2026-12-15): the answer step reads the page body, not only the one-line summary.
+    """
+    if not urls:
+        return []
+    return asyncio.run(_read(urls, max_length))
+
+
 if __name__ == "__main__":
     # quick check: python -m docassist.retrieve.mcp
     for d in search("How do I host a static website on AWS?"):
