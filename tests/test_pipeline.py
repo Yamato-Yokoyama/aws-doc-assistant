@@ -104,5 +104,7 @@ def test_app_strips_non_aws_links():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     pytest = importlib.import_module("pytest")
     app = pytest.importorskip("app")  # needs gradio; skipped in CI
-    out = app.format_answer("See [here](https://evil.example/x) and [S3](https://docs.aws.amazon.com/s3/) <img src=x>")
-    assert "evil.example" not in out and "https://docs.aws.amazon.com/s3/" in out and "<img" not in out
+    out = app.format_answer("See [here](https://evil.example/x) [S3](https://docs.aws.amazon.com/s3/) <img src=x> "
+                            "https://evil.example/y https://docs.aws.amazon.com.evil.example/z https://docs.aws.amazon.com/ok\n[r]: https://evil.example")
+    assert "evil.example" not in out and "<img" not in out
+    assert "https://docs.aws.amazon.com/ok" in out and "](" not in out
