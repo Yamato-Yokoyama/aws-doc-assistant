@@ -2,7 +2,8 @@
 
 Run on the Mac:   PYTHONPATH=src .venv/bin/python app.py          -> http://127.0.0.1:7860
 Share a link:     PYTHONPATH=src .venv/bin/python app.py --share  (temporary public URL, ~72h)
-Open with a question:  http://127.0.0.1:7860/?q=How+do+I+host+a+static+website
+Open with a question:  http://127.0.0.1:7860/?q=How+do+I+host+a+static+website  (fills the box only)
+Maintainer:       add --admin to show the "Article ideas" tab (never on a public demo)
 Hugging Face Spaces: this file is the entry point (app.py).
 
 Written by Claude (2026-12-15/16) at Yamato's request.
@@ -22,6 +23,8 @@ import gradio as gr
 from docassist.pipeline import ask
 
 ROOT = Path(__file__).parent
+# The idea box is for the maintainer only: shown only with --admin (run locally). Public demos never show it.
+ADMIN = "--admin" in sys.argv
 FEEDBACK = ROOT / "feedback" / "feedback.jsonl"
 IDEAS = ROOT / "feedback" / "article_ideas.jsonl"
 
@@ -32,10 +35,11 @@ EXAMPLES = [
     "Which service lets an AI answer questions from my own documents with sources?",
 ]
 
+# Order = default first. 12-16 eval (Recall@5): search 0.605 > fusion 0.553 > rerank 0.289 -> docs/failure_report.md
 RANKING_LABELS = {
-    "Fusion (search order + reranker) — recommended": "fusion",
+    "Search order (official MCP) — best so far": "search",
+    "Fusion (search order + reranker) — better for how-to questions": "fusion",
     "Reranker only (BGE)": "rerank",
-    "Search order only (official MCP)": "search",
 }
 
 # Official starting points for beginners (static; shown under every answer)
@@ -46,8 +50,20 @@ LEARN_NEXT = """**Learn next (official, free to start)**
 - [AWS Documentation](https://docs.aws.amazon.com/) — the source this assistant reads"""
 
 
+ALLOWED_LINK = re.compile(r"^https://([a-z0-9-]+\.)*(aws\.amazon\.com|amazon\.com|skillbuilder\.aws|builder\.aws\.com)(/|$)")
+
+
+def strip_links(text: str) -> str:
+    """LLM output: keep Markdown links only to AWS domains; others become plain text. Drop raw HTML tags."""
+    text = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"!?\[([^\]]*)\]\(([^)\s]+)[^)]*\)",
+                  lambda m: m.group(0) if ALLOWED_LINK.match(m.group(2)) and not m.group(0).startswith("!") else m.group(1),
+                  text)
+
+
 def format_answer(text: str) -> str:
-    """Put Service / Why / First step on their own lines, in bold."""
+    """Put Service / Why / First step on their own lines, in bold. Links to non-AWS sites are removed."""
+    text = strip_links(text)
     for label in ("Service:", "Why:", "First step:"):
         text = re.sub(rf"\s*{re.escape(label)}", f"\n\n**{label}**", text)
     return text.strip()
@@ -86,6 +102,8 @@ def save_feedback(state, rating, comment):
 
 
 def save_idea(state, note):
+    if not ADMIN:
+        return "Not available.", []
     if not state:
         return "Ask a question first.", list_ideas()
     _append(IDEAS, dict(state, note=note, time=datetime.now().isoformat(timespec="seconds")))
@@ -93,11 +111,11 @@ def save_idea(state, note):
 
 
 def list_ideas():
+    """Rows for a table (plain cells, no Markdown rendering of user text)."""
     if not IDEAS.exists():
-        return "No ideas yet."
+        return []
     rows = [json.loads(l) for l in IDEAS.read_text(encoding="utf-8").splitlines() if l.strip()]
-    return "\n".join(f"- **{r['question']}** — {r.get('note') or ''} ({r['time'][:10]}, {len(r['sources'])} sources)"
-                     for r in reversed(rows))
+    return [[r["time"][:10], r["question"], r.get("note") or "", len(r["sources"])] for r in reversed(rows)]
 
 
 with gr.Blocks(title="AWS Doc Assistant") as demo:
@@ -119,27 +137,26 @@ with gr.Blocks(title="AWS Doc Assistant") as demo:
         comment = gr.Textbox(label="Comment (what were you looking for? what was confusing?)")
         send = gr.Button("Send feedback")
         msg = gr.Markdown()
-    with gr.Tab("Article ideas (for me)"):
+    with gr.Tab("Article ideas (for me)", visible=ADMIN):
         gr.Markdown("Save a Q&A that taught you something. Later, turn it into an article for AWS Builder Center.")
         note = gr.Textbox(label="Why is this interesting? (one line)")
         save = gr.Button("Save the current Q&A")
         idea_msg = gr.Markdown()
-        ideas = gr.Markdown(list_ideas())
+        ideas = gr.Dataframe(list_ideas() if ADMIN else [], headers=["date", "question", "note", "sources"],
+                             interactive=False)
 
     btn.click(run, [q, ranking, beginner], [out, detail, state])
     q.submit(run, [q, ranking, beginner], [out, detail, state])
     send.click(save_feedback, [state, rating, comment], msg)
     save.click(save_idea, [state, note], [idea_msg, ideas])
 
-    # shareable links: http://.../?q=your+question runs the question on open
+    # shareable links: http://.../?q=your+question only FILLS the box; the user still clicks Ask
+    # (a link must not make the app run and show an answer the user did not ask for)
     def from_url(request: gr.Request):
-        q_param = (request.query_params.get("q") or "") if request else ""
-        if not q_param:
-            return gr.update(), gr.update(), gr.update(), None
-        a, d, st = run(q_param, list(RANKING_LABELS)[0], True)
-        return q_param, a, d, st
+        q_param = (request.query_params.get("q") or "")[:500] if request else ""
+        return q_param or gr.update()
 
-    demo.load(from_url, None, [q, out, detail, state])
+    demo.load(from_url, None, q)
 
 if __name__ == "__main__":
     demo.launch(share="--share" in sys.argv)

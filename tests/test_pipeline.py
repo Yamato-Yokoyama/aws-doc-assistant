@@ -97,3 +97,12 @@ def test_beginner_prompt_and_unknown_ranking():
     assert "new to AWS" not in build_prompt("q", DOCS)
     with pytest.raises(ValueError):
         ask("q", ranking="nope", search_fn=lambda q: ([], DOCS))
+
+
+def test_app_strips_non_aws_links():
+    import importlib, sys as _s
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    pytest = importlib.import_module("pytest")
+    app = pytest.importorskip("app")  # needs gradio; skipped in CI
+    out = app.format_answer("See [here](https://evil.example/x) and [S3](https://docs.aws.amazon.com/s3/) <img src=x>")
+    assert "evil.example" not in out and "https://docs.aws.amazon.com/s3/" in out and "<img" not in out

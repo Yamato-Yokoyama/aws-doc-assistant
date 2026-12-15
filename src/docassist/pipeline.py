@@ -35,7 +35,7 @@ def search_candidates(question: str, k: int = 10, n: int = 3, llm: str | None = 
     return rewrite.multi_rewrite_search.last_search, docs
 
 
-RANKINGS = ("fusion", "rerank", "search")  # fusion = RRF(search order, reranker); see docs/reranker_analysis.md
+RANKINGS = ("search", "fusion", "rerank")  # 12-16 eval: search best overall; see docs/failure_report.md
 
 
 def clean_title(title: str, url: str) -> str:
@@ -48,11 +48,11 @@ def clean_title(title: str, url: str) -> str:
     return first
 
 
-def ask(question: str, ranking: str = "fusion", top_pages: int = 3, llm: str | None = None, beginner: bool = False,
+def ask(question: str, ranking: str = "search", top_pages: int = 3, llm: str | None = None, beginner: bool = False,
         search_fn=None, read_fn=None, rerank_model=None, answer_fn=None, use_rerank: bool | None = None) -> Result:
     """Run A once. The *_fn / *_model arguments exist so tests can swap in fakes.
 
-    ranking: "fusion" (default) | "rerank" | "search". use_rerank is the old switch (True -> "rerank", False -> "search").
+    ranking: "search" (default, best Recall@5 so far) | "fusion" | "rerank". use_rerank is the old switch (True -> "rerank", False -> "search").
     """
     if use_rerank is not None:
         ranking = "rerank" if use_rerank else "search"
