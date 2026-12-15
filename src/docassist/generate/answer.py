@@ -41,13 +41,21 @@ class Answer:
     sources: list[str]  # urls actually used
 
 
-def build_prompt(question: str, docs: list[Doc]) -> str:
-    """Put numbered docs ([1] title / url / text) + the question + rules into one prompt."""
+BEGINNER_RULE = """
+- The reader is new to AWS. The first time you use an AWS or cloud term (e.g. "serverless", "bucket", "IAM role"),
+  explain it in plain words in parentheses. Keep sentences short."""
+
+
+def build_prompt(question: str, docs: list[Doc], beginner: bool = False) -> str:
+    """Put numbered docs ([1] title / url / text) + the question + rules into one prompt.
+
+    beginner (Claude 2026-12-16): add BEGINNER_RULE (plain-word explanations of terms)."""
     blocks = []
     for i, d in enumerate(docs, start=1):
         blocks.append(f"[{i}] {d.title}\nURL: {d.url}\n{d.text}")
     docs_part = "\n\n".join(blocks)
-    return f"{RULES}\n\n# Documents\n{docs_part}\n\n# Question\n{question}"
+    rules = RULES + (BEGINNER_RULE if beginner else "")
+    return f"{rules}\n\n# Documents\n{docs_part}\n\n# Question\n{question}"
 
 
 def call_llm(prompt: str, model: str | None = None) -> str:
@@ -118,9 +126,9 @@ def cited_urls(text: str, docs: list[Doc]) -> list[str]:
     return urls
 
 
-def answer(question: str, docs: list[Doc]) -> Answer:
+def answer(question: str, docs: list[Doc], beginner: bool = False) -> Answer:
     """Call the LLM and return the answer with sources."""
-    text = call_llm(build_prompt(question, docs))
+    text = call_llm(build_prompt(question, docs, beginner=beginner))
     return Answer(text=text, sources=cited_urls(text, docs))
 
 

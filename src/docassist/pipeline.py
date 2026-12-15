@@ -35,9 +35,29 @@ def search_candidates(question: str, k: int = 10, n: int = 3, llm: str | None = 
     return rewrite.multi_rewrite_search.last_search, docs
 
 
-def ask(question: str, use_rerank: bool = True, top_pages: int = 3, llm: str | None = None,
-        search_fn=None, read_fn=None, rerank_model=None, answer_fn=None) -> Result:
-    """Run A once. The *_fn / *_model arguments exist so tests can swap in fakes."""
+RANKINGS = ("fusion", "rerank", "search")  # fusion = RRF(search order, reranker); see docs/reranker_analysis.md
+
+
+def clean_title(title: str, url: str) -> str:
+    """MCP titles are sometimes code or very long -> first line, or a name made from the URL."""
+    first = (title or "").strip().splitlines()[0] if (title or "").strip() else ""
+    looks_bad = (not first) or len(first) > 100 or any(t in first for t in ("import ", "=", "{", "print("))
+    if looks_bad:
+        slug = url.rstrip("/").split("/")[-1].split("?")[0].removesuffix(".html")
+        first = slug.replace("-", " ").replace("_", " ").strip() or url
+    return first
+
+
+def ask(question: str, ranking: str = "fusion", top_pages: int = 3, llm: str | None = None, beginner: bool = False,
+        search_fn=None, read_fn=None, rerank_model=None, answer_fn=None, use_rerank: bool | None = None) -> Result:
+    """Run A once. The *_fn / *_model arguments exist so tests can swap in fakes.
+
+    ranking: "fusion" (default) | "rerank" | "search". use_rerank is the old switch (True -> "rerank", False -> "search").
+    """
+    if use_rerank is not None:
+        ranking = "rerank" if use_rerank else "search"
+    if ranking not in RANKINGS:
+        raise ValueError(f"ranking must be one of {RANKINGS}")
     search_fn = search_fn or search_candidates
     read_fn = read_fn or mcp.read_pages
     answer_fn = answer_fn or answer
@@ -48,18 +68,20 @@ def ask(question: str, use_rerank: bool = True, top_pages: int = 3, llm: str | N
     t["search"] = time.perf_counter() - s
 
     s = time.perf_counter()
-    if use_rerank:
+    if ranking == "rerank":
         docs = rerank.rerank(question, docs, model=rerank_model)
+    elif ranking == "fusion":
+        docs = rerank.rrf_fuse(docs, rerank.rerank(question, docs, model=rerank_model))
     t["rerank"] = time.perf_counter() - s
 
     s = time.perf_counter()
     top = docs[:top_pages]
     bodies = read_fn([d.url for d in top])
-    used = [Doc(title=d.title, url=d.url, text=b or d.text, score=d.score) for d, b in zip(top, bodies)]
+    used = [Doc(title=clean_title(d.title, d.url), url=d.url, text=b or d.text, score=d.score) for d, b in zip(top, bodies)]
     t["read"] = time.perf_counter() - s
 
     s = time.perf_counter()
-    ans = answer_fn(question, used)
+    ans = answer_fn(question, used, beginner=beginner) if beginner else answer_fn(question, used)
     t["answer"] = time.perf_counter() - s
 
     return Result(question=question, queries=queries or [], candidates=docs, used=used, answer=ans, timings=t)

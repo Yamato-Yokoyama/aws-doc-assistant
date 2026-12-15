@@ -45,6 +45,7 @@ def test_prompt_numbers_docs():
 def test_ask_wires_steps_with_fakes():
     r = ask(
         "store files",
+        ranking="rerank",
         search_fn=lambda q: (["q1"], DOCS),
         read_fn=lambda urls: [f"BODY {u}" for u in urls],
         rerank_model=FakeModel(),
@@ -72,3 +73,27 @@ def test_metrics():
 
 def test_cited_urls_grouped_brackets():
     assert cited_urls("S3 [1, 2] and [3]", DOCS) == ["u/lambda", "u/s3", "u/ec2"]
+
+
+def test_rrf_fuse_keeps_both_orders():
+    from docassist.retrieve.rerank import rrf_fuse
+    search = DOCS                      # lambda, s3, ec2
+    rer = [DOCS[1], DOCS[0], DOCS[2]]  # s3, lambda, ec2
+    out = rrf_fuse(search, rer)
+    assert len(out) == 3
+    assert out[-1].url == "u/ec2"      # last in both -> last
+    assert {out[0].url, out[1].url} == {"u/lambda", "u/s3"}
+
+
+def test_clean_title_falls_back_to_url():
+    from docassist.pipeline import clean_title
+    assert clean_title("Amazon S3\nmore", "u") == "Amazon S3"
+    assert clean_title("import json\nimport boto3", "https://x/s3_example_serverless.html") == "s3 example serverless"
+
+
+def test_beginner_prompt_and_unknown_ranking():
+    import pytest
+    assert "new to AWS" in build_prompt("q", DOCS, beginner=True)
+    assert "new to AWS" not in build_prompt("q", DOCS)
+    with pytest.raises(ValueError):
+        ask("q", ranking="nope", search_fn=lambda q: ([], DOCS))

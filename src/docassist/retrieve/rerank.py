@@ -57,6 +57,33 @@ def multi_rerank_search(question: str, k: int = 10, n: int = 3, model: str | Non
     return rerank(question, docs)
 
 
+def rrf_fuse(search_order: list[Doc], reranked: list[Doc], c: int = 60, w_rerank: float = 1.0) -> list[Doc]:
+    """Reciprocal Rank Fusion: mix the MCP search order and the reranker order.
+
+    Why (12-16 eval): the BGE reranker alone dropped recall@5 0.605 -> 0.289. It pushed
+    code examples / guides with many overlapping words above beginner pages
+    ("What is Bedrock", "Getting started"). MCP's own order knows which pages are
+    popular / canonical, so keep it and let the reranker only nudge.
+    score = 1/(c + rank_search) + w_rerank * 1/(c + rank_rerank)
+    """
+    pos_r = {d.url: i for i, d in enumerate(reranked)}
+    fused = []
+    for i, d in enumerate(search_order):
+        s = 1 / (c + i + 1) + w_rerank / (c + pos_r.get(d.url, len(reranked)) + 1)
+        fused.append(Doc(title=d.title, url=d.url, text=d.text, score=s))
+    fused.sort(key=lambda d: d.score, reverse=True)
+    return fused
+
+
+def multi_fusion_search(question: str, k: int = 10, n: int = 3, model: str | None = None) -> list[Doc]:
+    """v2_fusion = v1_multi -> rerank -> RRF with the original order."""
+    from docassist.retrieve.rewrite import multi_rewrite_search
+
+    docs = multi_rewrite_search(question, k=k, n=n, model=model)
+    multi_fusion_search.last_search = getattr(multi_rewrite_search, "last_search", None)
+    return rrf_fuse(docs, rerank(question, docs))
+
+
 if __name__ == "__main__":
     # quick check: python -m docassist.retrieve.rerank
     q = "Which AWS service can store my photos and backups online?"

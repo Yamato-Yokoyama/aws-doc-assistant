@@ -91,6 +91,7 @@ if __name__ == "__main__":
         "v1_multi_groq": partial(rewrite.multi_rewrite_search, model="groq:openai/gpt-oss-20b"),
         # v2 (Claude 2026-12-15): v1_multi -> BGE reranker (pretrained, no fine-tuning yet)
         "v2_rerank": rerank.multi_rerank_search,
+        "v2_fusion": rerank.multi_fusion_search,
         "v2_rerank_groq": partial(rerank.multi_rerank_search, model="groq:openai/gpt-oss-20b"),
     }
     versions = sys.argv[1:] or ["v0_mcp", "v0_rewrite", "v1_multi"]
