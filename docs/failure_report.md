@@ -43,12 +43,17 @@ Examples: q1/q31 "store my photos, videos, and backup files online" → correct 
 
 **What failed:** the off-the-shelf cross-encoder (`BAAI/bge-reranker-base`) dropped Recall@5 from 0.605 to 0.289. It helped some how-to questions (q7, q18, q19, q23, q27 moved up) but pushed overview pages down (q5: 1 → 15, q13: 4 → 21, q35: 1 → 22).
 
-**Why (evidence from the page kinds at top 5):**
-- The reranker promotes pages with many overlapping words: **code examples** (top-5 count 17 → 21), **prescriptive guidance** (3 → 9), **whitepapers** (5 → 9).
-- The correct pages for *which_service* questions are **overview pages**, which use general words and score low.
+**Why — tested hypotheses** (auto-generated details: [hypotheses_report.md](hypotheses_report.md), script `eval/hypotheses.py`):
+- ✅ **Ceiling effect (C3, p = 0.001):** the losses come from questions the search already had at #1–2. The reranker does not keep what was already right.
+- ✅ **Question length (L6):** inside that group, longer questions lose more (p ≈ 0.05).
+- ❌ Question word (how / which), negation, beginner framing, personal noise: no clear difference for the reranker alone. (With fusion, which-service questions still get worse on average: 0.565 → 0.435.)
+- ❌ **"Overview pages get pushed down" (C1): not supported** by the per-question test (my first explanation went too far). What *is* true descriptively: the reranker's top 5 contains more code examples (17 → 21), prescriptive guidance (3 → 9) and whitepapers (5 → 9).
+- ⚠️ Statement vs. question (L2) cannot be tested: all 43 questions end with "?". → add "I want to …" questions to the benchmark.
+- Other likely causes, not tested yet:
 - The reranker only sees the title + a one-line summary from MCP, not the page body; titles are sometimes code.
 - It was trained on general web search (MS MARCO–style), not "which AWS service fits my goal".
 - Matches the Alignment literature: cross-encoders judge *relevance of the text*, not *what kind of page the user needs*.
+- New hypotheses can be proposed by an LLM (`eval/llm_hypotheses.py` → docs/llm_hypotheses.md) and must then be added to `hypotheses.py` and tested.
 
 **Options:**
 - A. **Route by question type**: fusion for how-to (0.733), search order for which-service (0.565). Needs a small question-type classifier (LLM or rules).

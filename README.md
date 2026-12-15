@@ -67,7 +67,7 @@ Benchmark: 43 questions I wrote (38 answerable, 5 unanswerable), types *which_se
 | v2_rerank | + off-the-shelf BGE reranker | 0.289 | 0.179 | 0.829 |
 | v2_fusion | fusion of search order and reranker | 0.553 | 0.348 | 0.829 |
 
-**The interesting failure:** an off-the-shelf reranker made ranking much *worse* (0.605 → 0.289). Fusion helps *how-to* questions (0.667 → 0.733) but hurts *which-service* questions (0.565 → 0.435): the reranker prefers code examples and guides with many overlapping words, while beginners need the service's overview page. What failed at each step, why, and the options to fix it: **[docs/failure_report.md](docs/failure_report.md)**. The demo therefore uses the search order by default.
+**The interesting failure:** an off-the-shelf reranker made ranking much *worse* (0.605 → 0.289). Fusion helps *how-to* questions (0.667 → 0.733) but hurts *which-service* questions (0.565 → 0.435): tested hypotheses show the losses come from pages the search already ranked #1–2 (p = 0.001), and long questions lose more; "overview pages get pushed down" was *not* supported. What failed at each step, why, and the options to fix it: **[docs/failure_report.md](docs/failure_report.md)**. The demo therefore uses the search order by default.
 
 ## What I brought from my courses (why it is built this way)
 
@@ -114,6 +114,6 @@ The first run downloads the reranker (~1 GB). One question takes about 20 s (sea
 
 - Built a beginner-facing AWS documentation assistant (Python, MCP, Gradio) that answers "which service, why, first step" with cited official pages, for students who know AWS only by name.
 - Raised Recall@5 from 0.37 to 0.61 on a 43-question benchmark I built, by generating three LLM query rewrites and merging the results of the official AWS Documentation MCP search.
-- Found that an off-the-shelf cross-encoder reranker lowered Recall@5 from 0.61 to 0.29, and traced the cause with a per-question, per-page-type failure analysis (it promoted code-example pages over the overview pages beginners need).
+- Found that an off-the-shelf cross-encoder reranker lowered Recall@5 from 0.61 to 0.29, and traced the cause with a per-question, per-page-type failure analysis and 11 automatically tested linguistic / system hypotheses (e.g. a ceiling effect, p = 0.001).
 - _(after 12-16)_ Collected feedback from first users at an AWS student builder group meetup and changed … based on it.
 - _(planned)_ Will fine-tune the reranker on question–page pairs and report the change against the off-the-shelf model.

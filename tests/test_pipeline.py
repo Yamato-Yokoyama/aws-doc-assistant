@@ -108,3 +108,26 @@ def test_app_answer_is_plain_text_without_links():
                             "www.evil.example me@evil.example xhttps://evil.example First step: bucket [2].")
     assert "evil" not in out and "javascript" not in out
     assert "Service: S3 [1]." in out and "\n\nFirst step: bucket [2]." in out
+
+
+def test_bm25_prefers_matching_doc():
+    from docassist.retrieve.backends import BM25
+    s = BM25(["lambda runs code without servers", "s3 stores files and photos", "ec2 virtual servers"]).scores("store photos")
+    assert s.index(max(s)) == 1
+
+
+def test_service_graph_adds_overview(monkeypatch):
+    from docassist.retrieve import backends
+    ov = Doc("What is Lambda", "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html", "intro")
+    monkeypatch.setattr(backends, "service_overviews", lambda: {"lambda": [ov]})
+    hits = [Doc("env vars", "https://docs.aws.amazon.com/lambda/latest/dg/env.html", "x")]
+    out = backends.expand_with_service_graph(hits)
+    assert [d.url for d in out] == [hits[0].url, ov.url]
+    assert backends.service_of(ov.url) == "lambda"
+
+
+def test_get_backend_unknown():
+    import pytest
+    from docassist.retrieve.backends import get_backend
+    with pytest.raises(ValueError):
+        get_backend("nope")

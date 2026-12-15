@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:-apple-system,Helvetica,Arial,sans-serif;background:#fff;color:#1f2d3d}
+.wrap{width:1600px;padding:36px 40px;box-sizing:border-box}
+h1{font-size:30px;margin:0 0 6px;color:#0b3d91}.sub{color:#555;font-size:16px;margin-bottom:26px}
+.row{display:flex;gap:14px;align-items:stretch}
+.step{flex:1;background:#e8f0fe;border:2px solid #1a56db;border-radius:12px;padding:14px}
+.step h2{margin:0 0 6px;font-size:18px;color:#1a56db}.step p{margin:0;font-size:14px;line-height:1.4}
+.arrow{align-self:center;font-size:28px;color:#1a56db}
+.fails{display:flex;gap:14px;margin-top:14px}
+.fail{flex:1;background:#fff4e5;border:2px solid #f08c00;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.4}
+.fail b{color:#c25e00}.fail.empty{background:none;border:2px dashed #ddd;color:#999}
+.num{font-size:26px;font-weight:700;color:#c25e00}
+.hyp{margin-top:26px;display:flex;gap:18px}
+.box{flex:1;border-radius:12px;padding:16px;font-size:14.5px;line-height:1.5}
+.ling{background:#e8f0fe;border:2px solid #1a56db}.cs{background:#fff4e5;border:2px solid #f08c00}
+.box h3{margin:0 0 8px;font-size:18px}.ling h3{color:#1a56db}.cs h3{color:#c25e00}
+.legend{margin-top:16px;font-size:13px;color:#666}
+table{border-collapse:collapse;margin-top:6px}td,th{border:1px solid #ccc;padding:4px 10px;font-size:14px}th{background:#f3f6fb}
+</style></head><body><div class="wrap">
+<h1>AWS Doc Assistant — where answers get lost, and why we think so</h1>
+<div class="sub">Blue = what the system does. Orange = what failed there (43-question benchmark, 38 answerable). Numbers: Recall@5 = correct page in the top 5.</div>
+<div class="row">
+ <div class="step"><h2>1. Rewrite</h2><p>LLM turns the question into 3 search queries (service names / plain words / keywords)</p></div><div class="arrow">→</div>
+ <div class="step"><h2>2. Search</h2><p>Official AWS Docs MCP search, ≤10 results per query, merged → ~22 candidates</p></div><div class="arrow">→</div>
+ <div class="step"><h2>3. Rank</h2><p>search order (default) · BGE cross-encoder reranker · fusion (RRF) of both</p></div><div class="arrow">→</div>
+ <div class="step"><h2>4. Read</h2><p>Top 3 pages: first 4,000 characters of the body</p></div><div class="arrow">→</div>
+ <div class="step"><h2>5. Answer</h2><p>LLM answers only from those pages: Service / Why / First step + [n] sources</p></div>
+</div>
+<div class="fails">
+ <div class="fail"><span class="num">7</span> questions: correct page <b>never found</b>.<br>Beginner “which service” questions; the correct page is the service’s <b>overview</b>, but rewrites add feature words (“Glacier”, “event-driven”).</div>
+ <div class="fail"><b>Ceiling of the search engine</b>: max 10 hits per query. More queries helped: right page anywhere in candidates 0.50 → 0.80.</div>
+ <div class="fail"><span class="num">0.605 → 0.289</span> with the reranker alone; fusion 0.553.<br>Fusion: how-to <b>0.667 → 0.733 ↑</b>, which-service <b>0.565 → 0.435 ↓</b>.<br>Tested: losses come from pages the search already had at <b>#1–2</b> (p=0.001), worse for <b>long questions</b>. More code examples / guides in its top 5.</div>
+ <div class="fail empty">Not measured yet. Risk: the first 4,000 characters can be navigation or code.</div>
+ <div class="fail empty">Not measured yet (answer-level metric planned). Seen in UI: cites code pages when ranking is off.</div>
+</div>
+<div class="hyp">
+ <div class="box ling"><h3>Linguistic hypotheses (tested by eval/hypotheses.py)</h3>
+ L1 <b>Question word</b>: “how” names the action → question and page fit like puzzle pieces (cross-encoder reads both together); “which” asks to <i>choose</i> → the fitting page is a general overview with few shared words.<br>
+ <b>L6 Length ✅</b> (long questions lose more) · L1, L3–L5 ❌ so far · L2 untestable (all 43 end with “?”)<br>L2 Statement vs. question · L3 <b>Negation</b> (“without”) — QUEST / NevIR · L4 Beginner framing · L5 Personal noise (“my band’s photos”) · L6 Length<br>
+ L7 / L8 <b>Word overlap</b> with the correct page (TF-IDF, BM25): low overlap → reranker can’t see the fit</div>
+ <div class="box cs"><h3>Computer-science hypotheses &amp; options</h3>
+ <b>C3 ceiling ✅</b> · C1 page kind ❌ (not supported) · C2 more candidates = more distractors · <br>
+ Reranker input is only title + one-line summary; trained on web search (MS MARCO-style), not “which service fits my goal”.<br>
+ <b>Options</b>: route ranking by question type · add “What is &lt;service&gt;” query · <b>service graph</b> (page → service → overview: tiny GraphRAG) · fine-tune reranker (v3) · swap search: BM25 / TF-IDF / dense / Elasticsearch / OpenSearch</div>
+</div>
+<div class="legend">Caveat: LLM rewrites vary between runs; differences of about ±0.05 may be noise. Reports: docs/failure_report.md, docs/hypotheses_report.md (auto-generated).</div>
+</div></body></html>

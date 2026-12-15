@@ -79,7 +79,7 @@ def run(version, search_fn, qs):
 
 
 if __name__ == "__main__":
-    from docassist.retrieve import mcp, rerank, rewrite
+    from docassist.retrieve import backends, mcp, rerank, rewrite
 
     fns = {
         "v0_mcp": mcp.search,
@@ -92,6 +92,12 @@ if __name__ == "__main__":
         # v2 (Claude 2026-12-15): v1_multi -> BGE reranker (pretrained, no fine-tuning yet)
         "v2_rerank": rerank.multi_rerank_search,
         "v2_fusion": rerank.multi_fusion_search,
+        # swappable backends (Claude 2026-12-16) -> src/docassist/retrieve/backends.py
+        # *_local search a corpus that contains the correct pages: compare them with each other, not with mcp
+        "bm25_local": backends.get_backend("bm25_local"),
+        "tfidf_local": backends.get_backend("tfidf_local"),
+        "dense_local": backends.get_backend("dense_local"),
+        "v1_multi_graph": lambda q, k=10: backends.expand_with_service_graph(rewrite.multi_rewrite_search(q, k=k)),
         "v2_rerank_groq": partial(rerank.multi_rerank_search, model="groq:openai/gpt-oss-20b"),
     }
     versions = sys.argv[1:] or ["v0_mcp", "v0_rewrite", "v1_multi"]
