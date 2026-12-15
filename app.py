@@ -50,28 +50,18 @@ LEARN_NEXT = """**Learn next (official, free to start)**
 - [AWS Documentation](https://docs.aws.amazon.com/) — the source this assistant reads"""
 
 
-ALLOWED_HOSTS = ("aws.amazon.com", "amazon.com", "skillbuilder.aws", "builder.aws.com")
-
-
-def _allowed(url: str) -> bool:
-    from urllib.parse import urlparse
-    u = urlparse(url)
-    host = (u.hostname or "").lower()
-    return u.scheme == "https" and any(host == h or host.endswith("." + h) for h in ALLOWED_HOSTS)
-
-
 def strip_links(text: str) -> str:
-    """LLM output never carries its own links: sources are listed separately by the app.
+    """Treat LLM output as plain text. It never carries links: the app lists the sources itself.
 
-    - Markdown links / images / reference definitions -> plain text (no regex allowlist to bypass)
-    - raw HTML tags removed
-    - bare URLs kept only for AWS hosts (https); others replaced by "[link removed]"
+    1. Every URL-like thing (scheme://..., www...., e-mail) -> "[link removed]"
+    2. Escape backslash first, then every Markdown / HTML metacharacter, so nothing renders as a link,
+       image or tag.
     """
-    text = re.sub(r"<[^>]*>", "", text)
-    text = re.sub(r"(?m)^\s*\[[^\]]*\]:.*$", "", text)                   # reference definitions
-    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)              # inline links / images
-    text = text.replace("[", "\\[").replace("]", "\\]")              # no new link syntax survives
-    return re.sub(r"\b[a-zA-Z][a-zA-Z0-9+.-]*://\S+", lambda m: m.group(0) if _allowed(m.group(0)) else "[link removed]", text)
+    text = re.sub(r"(?i)\b[a-z][a-z0-9+.-]*:\S+|\bwww\.\S+|\S+@\S+\.\S+", "[link removed]", text)
+    text = text.replace("\\", "\\\\")
+    for ch in "`*_{}[]()#+-.!|<>~":
+        text = text.replace(ch, "\\" + ch)
+    return text
 
 
 def format_answer(text: str) -> str:

@@ -106,5 +106,7 @@ def test_app_strips_non_aws_links():
     app = pytest.importorskip("app")  # needs gradio; skipped in CI
     out = app.format_answer("See [here](https://evil.example/x) [S3](https://docs.aws.amazon.com/s3/) <img src=x> "
                             "https://evil.example/y https://docs.aws.amazon.com.evil.example/z https://docs.aws.amazon.com/ok\n[r]: https://evil.example")
-    assert "evil.example" not in out and "<img" not in out
-    assert "https://docs.aws.amazon.com/ok" in out and "](" not in out
+    assert "evil.example" not in out and "](" not in out
+    assert "<img" not in out.replace("\\<img", "")  # only the escaped form remains
+    out2 = app.format_answer("\\[x](javascript:alert(1)) www.evil.example me@evil.example Use S3 [1].")
+    assert "javascript" not in out2 and "evil" not in out2 and "\\[1\\]" in out2
