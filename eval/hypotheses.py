@@ -99,6 +99,9 @@ BEGINNER = re.compile(r"\b(new to|beginner|first time|i'm new|never used)\b", re
 PERSONAL = re.compile(r"\b(my|our)\s+(band|club|sister|roommate|thesis|football|part-time|family|friend)", re.I)
 
 
+FUNC = set("and or not no nor but with without of to for in on by from than if when so that which".split())
+
+
 def wh_word(q: str) -> str:
     m = re.search(r"\b(which|how|what|where|can|is|does)\b", q.lower())
     return m.group(1) if m else "none (statement)"
@@ -164,6 +167,8 @@ HYPOTHESES = [
     ("L6", "linguistic", "Long questions are harder for the reranker (more words to match)", "length"),
     ("L7", "linguistic", "Low word overlap (TF-IDF) between question and correct page -> reranker cannot see the fit", "tfidf"),
     ("L8", "linguistic", "Low BM25 score of the correct page -> lexical matching (and the reranker) miss it", "bm25"),
+    ("L9", "linguistic", "Many function words (and, or, not, with, without, ...) -> TF-IDF/BM25 treat them as weightless, "
+     "so the logic of the question is lost (teacher's feedback on the Alignment talk, 12-14)", "funcw"),
     ("C1", "computer science", "The kind of correct page matters: overview pages get pushed down", "rel_kind"),
     ("C2", "computer science", "More candidates -> more distractors -> reranker errors", "n_cand"),
     ("C3", "computer science", "The search engine already had it at the top: reranking can only lose there (ceiling effect)", "base_top"),
@@ -186,6 +191,7 @@ def build_rows(base, comp, ov):
             "beginner": "beginner framing" if BEGINNER.search(q) else "no",
             "personal": "personal noise" if (PERSONAL.search(q) or r.get("noise")) else "no",
             "len": len(toks(q)),
+            "funcw_v": sum(1 for w in re.findall(r"[a-z']+", q.lower()) if w in FUNC) / max(len(q.split()), 1),
             "tfidf_v": ov.tfidf_cos(q, rel) if ov else None,
             "bm25_v": ov.bm25(q, rel) if ov else None,
             "coverage": ov.coverage(q, rel) if ov else None,
@@ -196,7 +202,7 @@ def build_rows(base, comp, ov):
             "comp_top1_kind": page_kind(r["retrieved_urls"][0]) if r["retrieved_urls"] else "",
         })
     # median splits need all rows
-    for key, src in [("length", "len"), ("tfidf", "tfidf_v"), ("bm25", "bm25_v"), ("n_cand", "n_cand_v")]:
+    for key, src in [("funcw", "funcw_v"), ("length", "len"), ("tfidf", "tfidf_v"), ("bm25", "bm25_v"), ("n_cand", "n_cand_v")]:
         vals = [x[src] for x in rows]
         for x in rows:
             x[key] = median_split(vals, x[src])
