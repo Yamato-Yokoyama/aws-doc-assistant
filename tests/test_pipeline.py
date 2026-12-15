@@ -99,14 +99,12 @@ def test_beginner_prompt_and_unknown_ranking():
         ask("q", ranking="nope", search_fn=lambda q: ([], DOCS))
 
 
-def test_app_strips_non_aws_links():
-    import importlib, sys as _s
+def test_app_answer_is_plain_text_without_links():
+    import importlib
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     pytest = importlib.import_module("pytest")
     app = pytest.importorskip("app")  # needs gradio; skipped in CI
-    out = app.format_answer("See [here](https://evil.example/x) [S3](https://docs.aws.amazon.com/s3/) <img src=x> "
-                            "https://evil.example/y https://docs.aws.amazon.com.evil.example/z https://docs.aws.amazon.com/ok\n[r]: https://evil.example")
-    assert "evil.example" not in out and "](" not in out
-    assert "<img" not in out.replace("\\<img", "")  # only the escaped form remains
-    out2 = app.format_answer("\\[x](javascript:alert(1)) www.evil.example me@evil.example Use S3 [1].")
-    assert "javascript" not in out2 and "evil" not in out2 and "\\[1\\]" in out2
+    out = app.format_answer("Service: S3 [1]. Why: see [x](https://evil.example/a) javascript:alert(1) "
+                            "www.evil.example me@evil.example xhttps://evil.example First step: bucket [2].")
+    assert "evil" not in out and "javascript" not in out
+    assert "Service: S3 [1]." in out and "\n\nFirst step: bucket [2]." in out

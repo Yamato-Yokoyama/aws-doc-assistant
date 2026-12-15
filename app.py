@@ -51,36 +51,33 @@ LEARN_NEXT = """**Learn next (official, free to start)**
 
 
 def strip_links(text: str) -> str:
-    """Treat LLM output as plain text. It never carries links: the app lists the sources itself.
+    """Remove anything URL-like from LLM output (the app lists the sources itself)."""
+    return re.sub(r"(?i)[a-z][a-z0-9+.-]*:/*\S+|www\.\S+|\S+@\S+", "[link removed]", text)
 
-    1. Every URL-like thing (scheme://..., www...., e-mail) -> "[link removed]"
-    2. Escape backslash first, then every Markdown / HTML metacharacter, so nothing renders as a link,
-       image or tag.
-    """
-    text = re.sub(r"(?i)\b[a-z][a-z0-9+.-]*:\S+|\bwww\.\S+|\S+@\S+\.\S+", "[link removed]", text)
-    text = text.replace("\\", "\\\\")
-    for ch in "`*_{}[]()#+-.!|<>~":
-        text = text.replace(ch, "\\" + ch)
-    return text
+
+def _plain(text: str) -> str:
+    """LLM text inside Markdown: no links, no Markdown/HTML symbols."""
+    return re.sub(r"[\\\[\]()<>`*_!#|~]", "", strip_links(text))
 
 
 def format_answer(text: str) -> str:
-    """Put Service / Why / First step on their own lines, in bold. Links to non-AWS sites are removed."""
+    """Plain text (shown in a Textbox, never rendered as Markdown/HTML): one line per Service / Why / First step."""
     text = strip_links(text)
     for label in ("Service:", "Why:", "First step:"):
-        text = re.sub(rf"\s*{re.escape(label)}", f"\n\n**{label}**", text)
+        text = re.sub(rf"\s*\[link removed\]|\s*{re.escape(label)}", lambda m: m.group(0) if "link" in m.group(0) else f"\n\n{label}", text)
     return text.strip()
 
 
 def run(question, ranking_label, beginner):
     if not question or not question.strip():
-        return "Please type a question.", "", None
+        return "Please type a question.", "", "", None
     ranking = RANKING_LABELS.get(ranking_label, "fusion")
     r = ask(question, ranking=ranking, beginner=beginner)
     sources = "\n".join(f"{i}. [{d.title}]({d.url})" for i, d in enumerate(r.used, 1))
-    answer_md = f"{format_answer(r.answer.text)}\n\n**Sources** (numbers match [n] above)\n{sources}\n\n---\n{LEARN_NEXT}"
+    answer_text = format_answer(r.answer.text)
+    sources_md = f"**Sources** (numbers match [n] in the answer)\n{sources}\n\n---\n{LEARN_NEXT}"
     detail = (
-        "**Search queries (rewritten by the LLM):**\n" + "\n".join(f"- {q}" for q in r.queries)
+        "**Search queries (rewritten by the LLM):**\n" + "\n".join(f"- {_plain(q)}" for q in r.queries)
         + f"\n\n**Candidates: {len(r.candidates)} pages, ranking = {ranking}. Top 10:**\n"
         + "\n".join(f"{i}. {d.url}" + (f" — score {d.score:.4f}" if d.score is not None else "")
                     for i, d in enumerate(r.candidates[:10], 1))
@@ -88,7 +85,7 @@ def run(question, ranking_label, beginner):
     )
     state = {"question": question, "ranking": ranking, "beginner": beginner, "answer": r.answer.text,
              "sources": [d.url for d in r.used], "queries": r.queries}
-    return answer_md, detail, state
+    return answer_text, sources_md, detail, state
 
 
 def _append(path: Path, row: dict):
@@ -132,7 +129,8 @@ with gr.Blocks(title="AWS Doc Assistant") as demo:
             ranking = gr.Dropdown(list(RANKING_LABELS), value=list(RANKING_LABELS)[0], label="Ranking (for comparing)")
         btn = gr.Button("Ask", variant="primary")
         gr.Examples(EXAMPLES, inputs=q)
-        out = gr.Markdown()
+        out = gr.Textbox(label="Answer", lines=8, interactive=False)  # plain text: LLM output is never rendered
+        sources_out = gr.Markdown()
         with gr.Accordion("How it found this (queries, ranking, time)", open=False):
             detail = gr.Markdown()
         gr.Markdown("### Was this helpful?")
@@ -148,8 +146,8 @@ with gr.Blocks(title="AWS Doc Assistant") as demo:
         ideas = gr.Dataframe(list_ideas() if ADMIN else [], headers=["date", "question", "note", "sources"],
                              interactive=False)
 
-    btn.click(run, [q, ranking, beginner], [out, detail, state])
-    q.submit(run, [q, ranking, beginner], [out, detail, state])
+    btn.click(run, [q, ranking, beginner], [out, sources_out, detail, state])
+    q.submit(run, [q, ranking, beginner], [out, sources_out, detail, state])
     send.click(save_feedback, [state, rating, comment], msg)
     save.click(save_idea, [state, note], [idea_msg, ideas])
 
