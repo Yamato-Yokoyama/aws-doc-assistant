@@ -12,6 +12,7 @@ Later (optional):
 
 import asyncio
 import os
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -31,7 +32,9 @@ class Doc:
 # mcp.py is at aws-doc-assistant/src/docassist/retrieve/mcp.py
 # parents[0]=retrieve, [1]=docassist, [2]=src, [3]=aws-doc-assistant
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-SERVER_PATH = PROJECT_ROOT / ".venv" / "bin" / "awslabs.aws-documentation-mcp-server"
+_LOCAL = PROJECT_ROOT / ".venv" / "bin" / "awslabs.aws-documentation-mcp-server"
+# On the Mac: the project's .venv. On Hugging Face Spaces: installed from requirements.txt, found on PATH.
+SERVER_PATH = _LOCAL if _LOCAL.exists() else Path(shutil.which("awslabs.aws-documentation-mcp-server") or _LOCAL)
 
 
 async def _search(question: str, k: int) -> list[Doc]:

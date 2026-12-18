@@ -20,6 +20,8 @@ from pathlib import Path
 
 import gradio as gr
 
+sys.path.insert(0, str(Path(__file__).parent / "src"))  # Spaces: no PYTHONPATH=src
+
 from docassist.pipeline import ask
 
 ROOT = Path(__file__).parent
