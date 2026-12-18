@@ -29,6 +29,11 @@ FEEDBACK = ROOT / "feedback" / "feedback.jsonl"
 IDEAS = ROOT / "feedback" / "article_ideas.jsonl"
 
 EXAMPLES = [
+    # onboarding for new group members (click = fills the box, then press Ask)
+    "What is AWS, and what is cloud computing?",
+    "How can I try AWS for free without paying?",
+    "What is Amazon Bedrock and what can I build with it?",
+    "What is AWS Lambda, explained for a beginner?",
     "I'm new to AWS. Where can I store my photos and backup files online?",
     "I want to run code when a file is uploaded, without managing servers.",
     "How do I host a simple static website on AWS?",
