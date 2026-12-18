@@ -66,7 +66,8 @@ def call_llm(prompt: str, model: str | None = None) -> str:
         "hf:<repo id>"    -> Hugging Face Inference API (needs HF_TOKEN in .env; 11-24: needs paid credits)
         "groq:<model>"    -> Groq API, free tier (needs GROQ_API_KEY in .env), e.g. "groq:openai/gpt-oss-20b"
     """
-    model = model or MODEL
+    if model is None:
+        return _call_free_with_fallback(prompt)
     if model.startswith("hf:"):
         return _call_hf(prompt, model[3:])
     if model.startswith("groq:"):
@@ -81,6 +82,29 @@ def call_llm(prompt: str, model: str | None = None) -> str:
     config = types.GenerateContentConfig(temperature=0, seed=0)
     response = client.models.generate_content(model=model, contents=prompt, config=config)
     return response.text or ""
+
+
+# Fallback (Claude 2026-12-18, Yamato: "never become paid"): only free-tier APIs are in this chain.
+# Gemini -> Groq. Hugging Face is NOT here (needs paid credits). When both are out of free quota,
+# raise LLMLimitError so the app says "try again later" instead of calling anything paid.
+FALLBACK_MODEL = os.getenv("FALLBACK_MODEL", "groq:openai/gpt-oss-20b")
+
+
+class LLMLimitError(RuntimeError):
+    """All free LLMs failed (usually free-tier limit reached)."""
+
+
+def _call_free_with_fallback(prompt: str) -> str:
+    errors = []
+    chain = [MODEL]
+    if os.getenv("GROQ_API_KEY") and FALLBACK_MODEL.startswith("groq:"):
+        chain.append(FALLBACK_MODEL)
+    for m in chain:
+        try:
+            return call_llm(prompt, model=m)
+        except Exception as e:  # rate limit / quota / network: try the next free model
+            errors.append(f"{m}: {type(e).__name__}")
+    raise LLMLimitError("; ".join(errors))
 
 
 def _call_groq(prompt: str, model: str) -> str:

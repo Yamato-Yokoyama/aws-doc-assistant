@@ -23,6 +23,7 @@ import gradio as gr
 sys.path.insert(0, str(Path(__file__).parent / "src"))  # Spaces: no PYTHONPATH=src
 
 from docassist.pipeline import ask
+from docassist.generate.answer import LLMLimitError
 
 ROOT = Path(__file__).parent
 # The idea box is for the maintainer only: shown only with --admin (run locally). Public demos never show it.
@@ -79,7 +80,10 @@ def run(question, ranking_label, beginner):
     if not question or not question.strip():
         return "Please type a question.", "", "", None
     ranking = RANKING_LABELS.get(ranking_label, "fusion")
-    r = ask(question, ranking=ranking, beginner=beginner)
+    try:
+        r = ask(question, ranking=ranking, beginner=beginner)
+    except LLMLimitError:
+        return ("The free AI limit is reached for now. Please try again in a few minutes.", "", "", None)
     sources = "\n".join(f"{i}. [{d.title}]({d.url})" for i, d in enumerate(r.used, 1))
     answer_text = format_answer(r.answer.text)
     sources_md = f"**Sources** (numbers match [n] in the answer)\n{sources}\n\n---\n{LEARN_NEXT}"
