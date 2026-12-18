@@ -99,6 +99,13 @@ This project is where I apply what I studied this semester (B.A. Computational L
 
 ## Run it
 
+**Use your own API keys.** I run this with free-tier keys of my own; they are not in this repository.
+- Gemini (main): get a free key at Google AI Studio → `GEMINI_API_KEY`
+- Groq (backup, used when Gemini hits its free limit): get a free key at console.groq.com → `GROQ_API_KEY`
+- Put them in your own `.env` (copy `.env.example`). One key is enough; with both, the app switches to Groq automatically.
+- To stay free, do not add a credit card / billing to these accounts: then hitting the limit only stops the app ("try again later"), it never charges you.
+
+
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env            # add GEMINI_API_KEY (or GROQ_API_KEY)
